@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phishing Awareness Training</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <span class="tag">CodeAlpha Cyber Security • Task 2</span>
+    <h1>Phishing Awareness Training Module</h1>
+    <p>Learn how to spot deceptive emails, fake domains, and social engineering tactics—and test your instincts with real-world scenarios.</p>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="learn">1. Core Concepts</button>
+      <button class="tab-btn" data-tab="examples">2. Real-World Examples</button>
+      <button class="tab-btn" data-tab="defense">3. Defense Checklist</button>
+      <button class="tab-btn" data-tab="quiz">4. Interactive Quiz</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- SECTION 1: CORE CONCEPTS -->
+    <section id="learn" class="panel active">
+      <h2>Recognizing Phishing & Social Engineering</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Phishing Emails</h3>
+          <ul>
+            <li><strong>Spoofed Sender Addresses:</strong> Look closely at domains (e.g., <code>support@paypa1-security.com</code> instead of <code>paypal.com</code>).</li>
+            <li><strong>Generic Greetings:</strong> Phrases like <em>"Dear Valued Customer"</em> instead of your actual name.</li>
+            <li><strong>Unexpected Attachments:</strong> Unsolicited <code>.zip</code>, <code>.html</code>, or macro-enabled Office files.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Fake Websites (Clone Phishing)</h3>
+          <ul>
+            <li><strong>Typosquatting URLs:</strong> Subtle character swaps like <code>micros0ft-login.com</code> or extra subdomains like <code>login.bank.verify-alert.net</code>.</li>
+            <li><strong>HTTPS Does Not Equal Safe:</strong> Attackers use free SSL certificates too; always verify the root domain name.</li>
+            <li><strong>Broken Links:</strong> Navigation menus or privacy links on fake login pages often do nothing.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Social Engineering Tactics</h3>
+          <ul>
+            <li><strong>Artificial Urgency:</strong> <em>"Your account will be suspended in 2 hours!"</em> to force panic clicks.</li>
+            <li><strong>Authority & BEC:</strong> Impersonating a CEO, HR manager, or IT admin requesting gift cards or payroll updates.</li>
+            <li><strong>Pretexting & Curiosity:</strong> Fake package delivery alerts, shared HR documents, or prize notifications.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2: REAL-WORLD EXAMPLES -->
+    <section id="examples" class="panel">
+      <h2>Spot the Red Flags: Real-World Scenarios</h2>
+      <p class="subtitle">Click "Reveal Red Flags" on each scenario to inspect how attackers manipulate victims.</p>
+
+      <div class="scenario-card">
+        <div class="email-header">
+          <p><strong>From:</strong> IT Helpdesk <admin@s0na-portal-reset.com></p>
+          <p><strong>Subject:</strong> URGENT: Mandatory Password Expiry Today</p>
+        </div>
+        <div class="email-body">
+          <p>Dear User,</p>
+          <p>Your campus email password expires in 60 minutes. Click <span class="fake-link">http://s0na-portal-reset.com/auth</span> immediately to keep your account active or lose all saved files.</p>
+        </div>
+        <button class="btn secondary toggle-flag">Reveal Red Flags</button>
+        <div class="flag-box hidden">
+          <strong>Red Flags Detected:</strong>
+          <ul>
+            <li><strong>Typosquatting Domain:</strong> Uses <code>s0na</code> (zero instead of 'o') on an external domain.</li>
+            <li><strong>Panic Trigger:</strong> 60-minute deadline pressures you into skipping verification.</li>
+            <li><strong>Unencrypted HTTP:</strong> Credential login link uses <code>http://</code>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="scenario-card">
+        <div class="email-header">
+          <p><strong>From:</strong> HR Payroll <payroll-update@company-docs-share.net></p>
+          <p><strong>Subject:</strong> Revised Q4 Bonus & Salary Structure</p>
+        </div>
+        <div class="email-body">
+          <p>Hello Team,</p>
+          <p>Please review the attached salary revision sheet (<code>Bonus_Revision_2026.html</code>) and sign in with your corporate credentials to confirm your bank details.</p>
+        </div>
+        <button class="btn secondary toggle-flag">Reveal Red Flags</button>
+        <div class="flag-box hidden">
+          <strong>Red Flags Detected:</strong>
+          <ul>
+            <li><strong>HTML Smuggling Attachment:</strong> Legitimate HR departments do not send <code>.html</code> login forms as attachments.</li>
+            <li><strong>Emotional Bait:</strong> Salary/bonus lures exploit curiosity and financial interest.</li>
+            <li><strong>Lookalike External Domain:</strong> Sent from <code>company-docs-share.net</code> rather than internal HR mail.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: BEST PRACTICES -->
+    <section id="defense" class="panel">
+      <h2>Best Practices & Incident Response</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Before You Click</h3>
+          <ul>
+            <li><strong>Hover Over Links:</strong> Inspect the actual destination URL before clicking any button or hyperlink.</li>
+            <li><strong>Verify Out-of-Band:</strong> Call or message the sender through an official, known number—never reply directly to a suspicious email.</li>
+            <li><strong>Bookmark Key Portals:</strong> Access banking, email, and college portals via saved bookmarks rather than email links.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Account Hardening</h3>
+          <ul>
+            <li><strong>Enable Phishing-Resistant MFA:</strong> Use authenticator apps or hardware security keys instead of SMS codes alone.</li>
+            <li><strong>Use a Password Manager:</strong> Password managers will not autofill credentials on spoofed lookalike domains.</li>
+            <li><strong>Keep Browsers & OS Updated:</strong> Patch known browser exploits promptly.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>If You Suspect or Clicked a Phish</h3>
+          <ul>
+            <li><strong>Report Immediately:</strong> Use your organization's <em>Report Phishing</em> button—fast reporting protects everyone else.</li>
+            <li><strong>Change Passwords & Revoke Sessions:</strong> If credentials were entered, reset your password immediately from a clean device.</li>
+            <li><strong>Disconnect if Malware Ran:</strong> Unplug Ethernet or turn off Wi-Fi if a suspicious file was executed, and notify IT security.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INTERACTIVE QUIZ -->
+    <section id="quiz" class="panel">
+      <h2>Phishing Defense Knowledge Check</h2>
+      <div id="quiz-container" class="quiz-box">
+        <div class="quiz-top">
+          <span id="question-counter">Question 1 of 5</span>
+          <span id="score-tracker">Score: 0</span>
+        </div>
+        <h3 id="quiz-question">Loading question...</h3>
+        <div id="quiz-options" class="options-list"></div>
+        <p id="quiz-feedback" class="feedback"></p>
+        <button id="next-question-btn" class="btn primary hidden">Next Question</button>
+      </div>
+
+      <div id="quiz-result" class="quiz-box hidden">
+        <h3>Training Assessment Complete</h3>
+        <p id="final-score" class="final-score"></p>
+        <p id="result-message"></p>
+        <button id="restart-quiz-btn" class="btn primary">Retake Quiz</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
